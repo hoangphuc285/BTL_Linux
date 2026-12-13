@@ -3,7 +3,7 @@ source "$(dirname "$0")/common.sh"
 require_root
 
 KEY="${1:-}"; VAL="${2:-}"
-[[ -n "$KEY" && -n "$VAL" ]] || { echo "Dùng: $0 <port|mtu|endpoint|dns> <giá trị>"; exit 1; }
+[[ -n "$KEY" && -n "$VAL" ]] || { echo "Dùng: $0 <port|mtu|endpoint|dns|tunnel> <giá trị>"; exit 1; }
 
 case "$KEY" in
   port)

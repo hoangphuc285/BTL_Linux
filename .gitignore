@@ -4,3 +4,6 @@ clients/
 server.env
 *.bak.*
 opensource/wireguard-tools/
+.kube/
+k3s.yaml
+*.pem
