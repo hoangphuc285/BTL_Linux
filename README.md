@@ -54,7 +54,7 @@ wg-project/
 │   ├── scripts/      install_k3s.sh, k8s_manage.sh (chạy trên k8s-node)
 │   └── manifests/    web.yaml (Namespace, ConfigMap, Deployment, Service)
 ├── configs/          Cấu hình mẫu (đã loại bỏ khóa)
-├── docs/             Báo cáo, ảnh minh chứng, file .patch của wireguard-tools
+├── docs/             File .patch của wireguard-tools (báo cáo và ảnh minh chứng bổ sung sau)
 └── opensource/       Mã nguồn wireguard-tools (không đưa vào Git)
 ```
 
@@ -140,7 +140,7 @@ sudo ./ssh_param.sh show
 ./build_wg_tools.sh uninstall           # quay về bản hệ thống
 ```
 
-Áp dụng bản vá có sẵn: `git apply docs/0001-*.patch` trong thư mục mã nguồn. Sau khi cài hoặc gỡ cần chạy `hash -r`.
+Áp dụng bản vá có sẵn (chạy từ thư mục gốc repo, sau khi đã `fetch`): `git -C opensource/wireguard-tools am "$PWD"/docs/0001-*.patch`. Sau khi cài hoặc gỡ cần chạy `hash -r`.
 Bản vá thêm nhãn `[ACTIVE]` hoặc `[STALE]` (ngưỡng 180 giây) cạnh dòng `latest handshake` trong `wg show`.
 
 ### 5.7. Kubernetes (k3s) trên `k8s-node`
